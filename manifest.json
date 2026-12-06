@@ -1,0 +1,10 @@
+{
+  "name": "The Mentalist: Jane Files",
+  "short_name": "Jane Files",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "lang": "it",
+  "description": "Gioco investigativo fan-made ispirato a The Mentalist"
+}

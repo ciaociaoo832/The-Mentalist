@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111315">
+<title>The Mentalist: Jane Files</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">J</span><div><strong>THE MENTALIST</strong><small>JANE FILES · CBI INVESTIGATIONS</small></div></div>
+  <button class="iconbtn" id="saveStatus" aria-label="Stato salvataggio">●</button>
+</header>
+<main id="app">
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="eyebrow">CALIFORNIA BUREAU OF INVESTIGATION</div>
+      <h1>Ogni dettaglio<br><em>nasconde qualcosa.</em></h1>
+      <p>Entra nella mente di Patrick Jane. Leggi le persone, ricostruisci la scena, smonta gli alibi e scopri cosa si nasconde dietro ogni dettaglio.</p>
+      <div class="hero-stats"><span>INTERROGATORI A SCELTA</span><span>INDIZI COLLEGABILI</span><span>FINALI DINAMICI</span></div>
+      <div class="hero-actions">
+        <button class="primary" id="continueBtn">Continua indagine</button>
+        <button class="secondary" id="newBtn">Nuova partita</button>
+      </div>
+    </div>
+    <div class="home-grid">
+      <article class="tile"><span class="tile-icon">▣</span><div><b>Modalità storia</b><small>Stagione 1 · Episodio 1</small></div><span class="lock">01</span></article>
+      <article class="tile"><span class="tile-icon">⌕</span><div><b>Archivio indizi</b><small id="homeClues">Nessun indizio raccolto</small></div></article>
+      <article class="tile"><span class="tile-icon">◷</span><div><b>Progressi</b><small id="homeProgress">Caso non iniziato</small></div></article>
+    </div>
+    <p class="disclaimer">Fan game non ufficiale. Progetto dimostrativo ispirato all'atmosfera della serie.</p>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="case-head">
+      <div><div class="eyebrow">STAGIONE 1 · EPISODIO 1</div><h2 id="caseTitle">Pilot — Palm Springs</h2></div>
+      <span class="status" id="phaseTag">INDAGINE</span>
+    </div>
+    <div class="scene-card">
+      <div class="scene-art"><div class="sun"></div><div class="mountains"></div><div class="house"></div><div class="tape"></div><span>PALM SPRINGS · CALIFORNIA</span></div>
+      <div class="scene-copy"><h3 id="sceneTitle">Una scena che non torna</h3><p id="sceneText">Due persone sono state trovate morte in una villa ai margini di Palm Springs. La squadra è già sul posto. Lisbon ti aspetta vicino all'ingresso.</p></div>
+    </div>
+    <section class="team-strip"><div class="team-title"><span class="eyebrow">LA SQUADRA</span><small>California Bureau of Investigation</small></div><div class="team-portraits"><div><img src="assets/jane.jpg" alt="Patrick Jane"><b>Jane</b></div><div><img src="assets/lisbon.jpg" alt="Teresa Lisbon"><b>Lisbon</b></div><div><img src="assets/cho.jpg" alt="Kimball Cho"><b>Cho</b></div><div><img src="assets/rigsby.jpg" alt="Wayne Rigsby"><b>Rigsby</b></div><div><img src="assets/vanpelt.jpg" alt="Grace Van Pelt"><b>Van Pelt</b></div></div></section>
+    <nav class="tabs" aria-label="Sezioni indagine">
+      <button class="tab active" data-tab="scene">Scena</button>
+      <button class="tab" data-tab="people">Persone</button>
+      <button class="tab" data-tab="clues">Indizi <span id="clueCount">0</span></button>
+      <button class="tab" data-tab="board">Bacheca</button>
+    </nav>
+    <section class="panel active" id="panel-scene">
+      <h3>Esamina l'ambiente</h3><p class="muted">Tocca un elemento per osservarlo. Alcuni dettagli richiedono più attenzione.</p>
+      <div class="inspect-grid" id="inspectGrid"></div>
+      <div class="dialogue cinematic-dialogue" id="sceneDialogue"><div class="speaker-row"><img src="assets/lisbon.jpg" alt="Teresa Lisbon"><div><small>TERESA LISBON</small><b>Capo squadra CBI</b></div></div><p>«Jane. Due vittime, nessun segno evidente di effrazione. Cerca di non trasformare la scena in uno spettacolo.»</p><button class="next-dialogue" id="nextSceneDialogue">AVANTI <span>›</span></button></div>
+    </section>
+    <section class="panel" id="panel-people">
+      <h3>Persone coinvolte</h3><p class="muted">Parla con le persone disponibili. Le loro risposte possono contenere omissioni o contraddizioni.</p>
+      <div id="peopleList" class="people-list"></div>
+      <div id="interviewBox" class="interview hidden">
+        <div class="interview-head"><div><small>INTERROGATORIO</small><h3 id="personName"></h3></div><button class="close" id="closeInterview">×</button></div>
+        <p id="personIntro"></p>
+        <div id="questionList" class="question-list"></div>
+        <div class="free-question"><input id="freeQuestion" placeholder="Scrivi una domanda..." maxlength="160"><button id="askFree">Invia</button></div>
+        <div id="answerBox" class="answer-box hidden"></div>
+      </div>
+    </section>
+    <section class="panel" id="panel-clues">
+      <h3>Archivio degli indizi</h3><p class="muted">Le prove raccolte vengono conservate qui.</p><div id="clueList"></div>
+    </section>
+    <section class="panel" id="panel-board">
+      <h3>Bacheca investigativa</h3><p class="muted">Formula una teoria collegando movente, opportunità e prove. La bacheca non rivela la soluzione.</p>
+      <div class="deduction-meter"><div><b>Indice di deduzione</b><span id="deductionValue">0%</span></div><div class="meter-track"><i id="deductionFill"></i></div><small>Esamina le prove e confronta le testimonianze per aumentare la solidità della tua teoria.</small></div>
+      <div class="board-note"><b>Domanda centrale</b><p>Chi poteva entrare nella villa, conoscere le abitudini delle vittime e avere un motivo per mentire?</p></div>
+      <label for="theory">La tua teoria</label><textarea id="theory" placeholder="Scrivi cosa pensi sia successo..."></textarea>
+      <label for="accuse">Sospettato da accusare</label><select id="accuse"><option value="">Seleziona una persona</option></select>
+      <label for="motive">Movente ipotizzato</label><input id="motive" placeholder="Quale potrebbe essere il movente?">
+      <button class="primary full" id="submitAccusation">Conferma accusa</button>
+      <div id="resultBox" class="result-box hidden"></div>
+    </section>
+    <footer class="game-footer"><button id="backHome" class="textbtn">← Menu</button><span>JANE FILES <i>•</i> AUTOSAVE</span><button id="resetCase" class="textbtn">Ricomincia caso</button></footer>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="cinema-overlay hidden" id="cinemaOverlay"><div class="cinema-card"><div class="cinema-kicker">JANE FILES · SEQUENZA NARRATIVA</div><div class="cinema-speaker"><img id="cinemaPortrait" src="assets/jane.jpg" alt=""><div><small id="cinemaRole">CONSULENTE CBI</small><h2 id="cinemaName">Patrick Jane</h2></div></div><p id="cinemaLine"></p><div class="cinema-actions"><button class="textbtn" id="skipDialogue">Salta scena</button><button class="primary" id="cinemaNext">AVANTI ›</button></div><div class="cinema-progress"><i id="cinemaProgress"></i></div></div></div>
+<script src="game.js"></script>
+</body></html>
